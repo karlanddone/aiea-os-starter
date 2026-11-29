@@ -1,12 +1,27 @@
 # AI Executive Assistant (AIEA) OS Starter
 
-Build your own persistent, local-first **AI Executive Assistant (AIEA)** in under five minutes on top of Google Antigravity.
+Build your own persistent, local-first **AI Executive Assistant (AIEA)** in under five minutes. Works seamlessly with **Google Antigravity, Claude Code, Cursor, Windsurf, OpenAI Codex, or any Agent IDE**.
 
 Traditional AI chat sessions forget your context every time you open a new window. This starter template gives you a structured, local-first operating system with:
-- A **Two-Layer Hat Model** (`GEMINI.md` for global behavior + `.agents/AGENTS.md` for project-specific personas)
-- A **Zero-Rule-Growth Skills System** so your AI reads complex runbooks only when needed without bloating its context window
-- Built-in **Security & Authorship Guardrails** (Draft-Only Gmail firewall, local secret scanner, 3-Step Outline-to-Keyboard human authorship loop)
+- **Multi-IDE Instruction Entrypoints** (`GEMINI.md`, `CLAUDE.md`, `AGENTS.md`, and `.agents/AGENTS.md`) so Antigravity, Claude Code, Cursor, Windsurf, and Codex all share the exact same OS rules without duplicating config
+- A **Zero-Rule-Growth Skills System** (`skills/*/SKILL.md`) so your AI loads detailed runbooks only when needed without bloating its context window
+- Built-in **Security & Authorship Guardrails** (Draft-Only email firewall, local secret scanner, 3-Step Outline-to-Keyboard human authorship loop)
 - **Automated Integrity Checks (`ops doctor`)** and **Traffic Light Telemetry** across your workspaces
+
+---
+
+## Need Help Setting This Up? Copy-Paste Into Any AI Chatbot
+
+If you want ChatGPT, Claude, or Gemini to guide you step by step (naming your assistant, structuring your workspaces, and running setup for your specific Agent IDE), copy the full onboarding prompt from [`START_HERE_CHATBOT_PROMPT.md`](START_HERE_CHATBOT_PROMPT.md) and paste it into any chatbot, or grab the short version here:
+
+```text
+I want to build my own personal AI Executive Assistant (AIEA) using https://github.com/karlanddone/aiea-os-starter.
+Act as my setup coach and walk me through it one step at a time:
+1. Ask me which Agent IDE I use (Antigravity, Claude Code, Cursor, Windsurf, Codex, etc.) and my OS.
+2. Guide me through clicking "Use this template" (Private repo), cloning it, and running `python setup_aiea.py`.
+3. Ask me 1 question at a time to choose my assistant's name, my focus spheres, and whether I want optional Google sync.
+4. Help me verify the install with `python scripts/core/aiea_cli.py ops doctor`.
+```
 
 ---
 
@@ -14,7 +29,7 @@ Traditional AI chat sessions forget your context every time you open a new windo
 
 ```mermaid
 flowchart TD
-    subgraph Layer_1 ["Layer 1: Global Operating System (~/.gemini/GEMINI.md)"]
+    subgraph Layer_1 ["Layer 1: Global Operating System (GEMINI.md / CLAUDE.md / AGENTS.md)"]
         GEM["<b>Universal Directives</b><br>2-Level Polish Dial, 3-Step Authorship,<br>Epistemic Switch, Draft-Only Firewall"]
     end
 
@@ -60,7 +75,8 @@ python setup_aiea.py
 ```
 
 The wizard creates:
-- Your personalized `GEMINI.md` (and optionally installs it to `~/.gemini/GEMINI.md`)
+- Your personalized `GEMINI.md` (plus optional `~/.gemini/GEMINI.md`)
+- Root `CLAUDE.md` (for Claude Code) and `AGENTS.md` (for Codex, Cursor, Windsurf, and other Agent IDEs)
 - Your domain overlay at `.agents/AGENTS.md`
 - Your clean PARA folder structure inside `vault/` (`0 - Inbox & Intake`, `1 - Projects`, `2 - Areas`, `3 - Playbooks & SOPs`, `4 - Resources & Vault`)
 - Your customized `config/workspace_paths.py` sphere registry

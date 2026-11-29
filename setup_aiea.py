@@ -51,6 +51,18 @@ def bootstrap_workspace(
     agents_text = _render_template(templates_dir / "AGENTS.template.md", replacements)
     (agents_dir / "AGENTS.md").write_text(agents_text, encoding="utf-8")
 
+    # Root IDE-agnostic entrypoints (Claude Code, Codex, Cursor, Windsurf, etc.)
+    pointer_body = (
+        f"# AI Executive Assistant (AIEA) OS Entrypoint ({assistant_name})\n\n"
+        f"Before acting in **{workspace_name}**, read:\n"
+        "1. `GEMINI.md` (universal behavior, 2-Level Polish Dial, 3-Step Authorship Loop, security laws, and byte-cap rules)\n"
+        "2. `.agents/AGENTS.md` (workspace persona overlay and skill dispatch table)\n"
+        "3. Load relevant `skills/<skill-name>/SKILL.md` modules strictly on demand before running CLI pipelines.\n\n"
+        f"Run system integrity checks with: `python scripts/core/aiea_cli.py ops doctor`\n"
+    )
+    (target_root / "CLAUDE.md").write_text(pointer_body, encoding="utf-8")
+    (target_root / "AGENTS.md").write_text(pointer_body, encoding="utf-8")
+
     config_dir = target_root / "config"
     config_dir.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(templates_dir / "credentials.template.json", config_dir / "credentials.template.json")
@@ -107,6 +119,9 @@ def run_temp_smoke_test() -> int:
             enable_google=False,
             install_global_gemini=False,
         )
+        for required in ("GEMINI.md", "CLAUDE.md", "AGENTS.md", os.path.join(".agents", "AGENTS.md")):
+            if not (tmp_path / required).exists():
+                raise FileNotFoundError(f"Smoke test missing generated entrypoint: {required}")
         res = subprocess.run(
             [sys.executable, str(tmp_path / "scripts" / "core" / "aiea_cli.py"), "ops", "doctor"],
             cwd=str(tmp_path),

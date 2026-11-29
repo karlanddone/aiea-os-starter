@@ -9,7 +9,7 @@
 
 Most operators lose 10 to 25 hours a week to fragmented task switching, lost context, and repetitive formatting. Standard AI chat windows reset your working memory every session, forcing you to re-explain your standards, projects, and boundaries repeatedly.
 
-An **AI Executive Assistant (AIEA)** fixes this by turning your Antigravity workspace into a persistent operating system with clear boundaries:
+An **AI Executive Assistant (AIEA)** fixes this by turning your workspace (whether in **Antigravity, Claude Code, Cursor, Windsurf, OpenAI Codex, or any Agent IDE**) into a persistent operating system with clear boundaries:
 
 1. **The 80/20 Split**: You drive high-stakes decisions, relationships, and original writing (the critical 80%). Your AIEA handles formatting, file indexing, integrity checks, git backups, and pre-staging (the remaining 20% tail).
 2. **Human Authorship Protection**: Your AIEA never replaces your voice. Using the **3-Step Outline-to-Keyboard Loop**, the assistant builds structured outlines and verifies citations while you write final prose, followed by guided mechanical polish.
@@ -21,7 +21,7 @@ An **AI Executive Assistant (AIEA)** fixes this by turning your Antigravity work
 
 ```mermaid
 graph TD
-    subgraph L1 ["Layer 1: Global Behavior (~/.gemini/GEMINI.md)"]
+    subgraph L1 ["Layer 1: Global Behavior (GEMINI.md / CLAUDE.md / AGENTS.md)"]
         R1["<b>Voice & Authorship</b><br>2-Level Polish Dial + Bullet Outreach Gate"]
         R2["<b>Safety Firewalls</b><br>Draft-Only Email + Local-Only Secrets"]
         R3["<b>Zero-Rule-Growth Law</b><br>Strict Byte Caps on Always-Loaded Files"]

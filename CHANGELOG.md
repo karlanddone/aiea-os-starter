@@ -2,6 +2,12 @@
 
 All notable updates to the **AI Executive Assistant (AIEA) OS Starter** template are documented in this file.
 
+## [1.1.0] - 2026-11-29
+
+### Added
+- Multi-IDE compatibility across Google Antigravity, Claude Code (`CLAUDE.md`), OpenAI Codex, Cursor, and Windsurf (`AGENTS.md`).
+- Copy-paste onboarding prompt (`START_HERE_CHATBOT_PROMPT.md` and inline `README.md` guide) so operators can paste into ChatGPT, Claude, or Gemini for guided step-by-step setup.
+
 ## [1.0.0] - 2026-11-29
 
 ### Added

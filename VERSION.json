@@ -1,8 +1,9 @@
 {
-  "version": "1.0.0",
-  "synced_at": "2026-11-29T14:09:11",
+  "version": "1.1.0",
+  "synced_at": "2026-11-29T14:45:35",
   "source_commit": "2f13f69",
   "managed_files": [
+    "START_HERE_CHATBOT_PROMPT.md",
     "templates/GEMINI.template.md",
     "templates/AGENTS.template.md",
     "templates/credentials.template.json",

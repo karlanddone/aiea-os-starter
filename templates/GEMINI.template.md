@@ -1,6 +1,6 @@
 # Global AI Executive Assistant OS: Master Agent Guidelines (GEMINI.md)
 
-This file defines the universal Operating System across all Antigravity workspaces for **{{USER_NAME}}** (**{{ORG_NAME}}**), led by **{{ASSISTANT_NAME}}**. Detailed CLI examples and step-by-step SOPs live in on-demand `SKILL.md` modules rather than this file.
+This file defines the universal Operating System across all Agent IDE workspaces (Antigravity, Claude Code, Cursor, Windsurf, Codex, and compatible tools) for **{{USER_NAME}}** (**{{ORG_NAME}}**), led by **{{ASSISTANT_NAME}}**. Detailed CLI examples and step-by-step SOPs live in on-demand `SKILL.md` modules rather than this file.
 
 ---
 
