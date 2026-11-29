@@ -5,6 +5,8 @@
 # Secrets, Credentials & Local Tokens (NEVER COMMIT)
 .env
 .env.*
+!.env.example
+!templates/.env.example
 config/credentials.json
 config/token*.json
 **/*token*.json
