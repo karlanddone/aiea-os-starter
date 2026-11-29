@@ -11,6 +11,7 @@ if CORE_DIR not in sys.path:
 
 from git_sync_engine import get_git_status, sync_repository  # noqa: E402
 from integrity_doctor_engine import run_doctor  # noqa: E402
+from module_manager import list_modules, set_module_state  # noqa: E402
 from sync_engine import push_markdown_to_drive  # noqa: E402
 from traffic_light_gate import load_telemetry, log_flag, resolve_flag  # noqa: E402
 
@@ -49,6 +50,15 @@ def main() -> int:
     push_p.add_argument("--file", required=True)
     push_p.add_argument("--folder-id", default=None)
 
+    # modules
+    mod_p = sub.add_parser("modules", help="List, add, or remove optional AIEA OS modules")
+    mod_sub = mod_p.add_subparsers(dest="action", required=True)
+    mod_sub.add_parser("list", help="Show installed and optional modules")
+    mod_add = mod_sub.add_parser("add", help="Enable an optional module")
+    mod_add.add_argument("name", help="Module key from 'modules list'")
+    mod_rem = mod_sub.add_parser("remove", help="Disable an optional module")
+    mod_rem.add_argument("name", help="Module key from 'modules list'")
+
     args = parser.parse_args()
 
     if args.domain == "ops":
@@ -81,6 +91,27 @@ def main() -> int:
 
     if args.domain == "vault" and args.action == "push":
         return push_markdown_to_drive(args.file, folder_id=args.folder_id)
+
+    if args.domain == "modules":
+        if args.action == "list":
+            print("\nAIEA OS Modules:")
+            for item in list_modules(ROOT_DIR):
+                mark = "ON " if item["enabled"] else "OFF"
+                print(f"  [{mark}] {item['name']}: {item['label']} ({item['description']})")
+            print("")
+            return 0
+        try:
+            if args.action == "add":
+                set_module_state(ROOT_DIR, args.name, True)
+                print(f"[ENABLED] Module '{args.name}' added and .agents/AGENTS.md refreshed.")
+                return 0
+            if args.action == "remove":
+                set_module_state(ROOT_DIR, args.name, False)
+                print(f"[DISABLED] Module '{args.name}' removed and .agents/AGENTS.md refreshed.")
+                return 0
+        except ValueError as exc:
+            print(f"[ERROR] {exc}")
+            return 1
 
     return 1
 

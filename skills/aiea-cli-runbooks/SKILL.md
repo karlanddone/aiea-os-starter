@@ -13,7 +13,14 @@ python scripts/core/aiea_cli.py ops doctor
 ```
 Verifies rule byte ceilings (`GEMINI.md <= 12,000 B`, `AGENTS.md <= 6,000 B`), workspace path resolution, local index link health, `.gitignore` secret hygiene, and zero tracked credential files.
 
-## 2. Traffic Light Telemetry (`telemetry`)
+## 2. Add or Remove Modular Infrastructure (`modules`)
+```bash
+python scripts/core/aiea_cli.py modules list
+python scripts/core/aiea_cli.py modules add cloud_sync
+python scripts/core/aiea_cli.py modules remove traffic_light_telemetry
+```
+
+## 3. Traffic Light Telemetry (`telemetry`)
 ```bash
 python scripts/core/aiea_cli.py telemetry status --all
 python scripts/core/aiea_cli.py telemetry log --workspace "HQ" --level YELLOW --summary "Short blocker summary"

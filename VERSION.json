@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "synced_at": "2026-11-29T14:46:31",
+  "version": "2.0.0",
+  "synced_at": "2026-11-29T15:01:47",
   "source_commit": "2f13f69",
   "managed_files": [
     "START_HERE_CHATBOT_PROMPT.md",
@@ -9,6 +9,7 @@
     "templates/credentials.template.json",
     "templates/.env.example",
     "scripts/core/aiea_cli.py",
+    "scripts/core/module_manager.py",
     "scripts/core/guardrails.py",
     "scripts/core/integrity_doctor_engine.py",
     "scripts/core/traffic_light_gate.py",
@@ -17,6 +18,7 @@
     "skills/aiea-cli-runbooks/SKILL.md",
     "skills/executive-cadence-and-ksops/SKILL.md",
     "skills/bootstrap-new-workspace/SKILL.md",
-    "docs/AIEA_ARCHITECTURE_BLUEPRINT.md"
+    "docs/AIEA_ARCHITECTURE_BLUEPRINT.md",
+    "docs/VERSIONING_AND_CUSTOM_MODULES.md"
   ]
 }

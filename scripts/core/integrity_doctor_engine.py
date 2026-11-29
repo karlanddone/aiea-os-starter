@@ -1,6 +1,7 @@
 """7-Gate cross-system integrity doctor for AIEA OS Starter."""
 
 import importlib.util
+import json
 import os
 import py_compile
 import re
@@ -8,6 +9,7 @@ import subprocess
 from typing import List, Tuple
 
 from guardrails import is_secret_filename, scan_directory_for_secrets
+from module_manager import AVAILABLE_MODULES
 
 
 def _check_rule_ceilings(root_dir: str) -> Tuple[bool, str]:
@@ -97,6 +99,22 @@ def _check_python_syntax(root_dir: str) -> Tuple[bool, str]:
     return True, f"compiled {checked} Python file(s) cleanly"
 
 
+def _check_manifest(root_dir: str) -> Tuple[bool, str]:
+    mp = os.path.join(root_dir, "config", "aiea_manifest.json")
+    if not os.path.exists(mp):
+        return True, "template mode (run setup_aiea.py to generate config/aiea_manifest.json)"
+    try:
+        data = json.loads(open(mp, "r", encoding="utf-8").read())
+    except Exception as exc:
+        return False, f"invalid aiea_manifest.json: {exc}"
+    mods = data.get("modules", {})
+    unknown = [k for k in mods if k not in AVAILABLE_MODULES]
+    if unknown:
+        return False, f"unknown module key(s) in manifest: {', '.join(unknown)}"
+    enabled_cnt = sum(1 for v in mods.values() if v)
+    return True, f"preset={data.get('preset', 'custom')} ({enabled_cnt} module(s) enabled)"
+
+
 def run_doctor(root_dir: str) -> bool:
     """Run all AIEA integrity gates and return True when every gate passes."""
     gates = [
@@ -105,6 +123,7 @@ def run_doctor(root_dir: str) -> bool:
         ("3. Relative Markdown Link Audit", _check_markdown_links(root_dir)),
         ("4. Secret & Git Hygiene Firewall", _check_git_secrets(root_dir)),
         ("5. Python Syntax Verification", _check_python_syntax(root_dir)),
+        ("6. Modular Manifest Parity", _check_manifest(root_dir)),
     ]
     print("\n=======================================================")
     print(" AIEA OS: CROSS-SYSTEM INTEGRITY DOCTOR")

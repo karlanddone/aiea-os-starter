@@ -16,12 +16,12 @@ If you want ChatGPT, Claude, or Gemini to guide you step by step (naming your as
 
 ```text
 I want to build my own personal AI Executive Assistant (AIEA) using https://github.com/karlanddone/aiea-os-starter.
-First, browse and read that GitHub repo (especially README.md, docs/AIEA_ARCHITECTURE_BLUEPRINT.md, and setup_aiea.py) so you understand the full architecture before guiding me.
-Then act as my setup coach and walk me through it one step at a time:
-1. Ask me which Agent IDE I use (Antigravity, Claude Code, Cursor, Windsurf, Codex, etc.) and my OS.
-2. Guide me through clicking "Use this template" (Private repo), cloning it, and running `python setup_aiea.py`.
-3. Ask me 1 question at a time to choose my assistant's name, my focus spheres, and whether I want optional Google sync.
-4. Help me verify the install with `python scripts/core/aiea_cli.py ops doctor`.
+First, browse and read that GitHub repo (especially README.md, docs/AIEA_ARCHITECTURE_BLUEPRINT.md, docs/VERSIONING_AND_CUSTOM_MODULES.md, scripts/core/module_manager.py, and setup_aiea.py) so you understand the full architecture before guiding me.
+Then run a Needs Questionnaire one question at a time:
+1. Ask which Agent IDE I use (Antigravity, Claude Code, Cursor, Windsurf, Codex, etc.), my OS, my assistant's name, and my workflow pain points.
+2. Recommend a starting preset (lite, standard, full, or custom) and help me pick which modules to include, then generate a ready-to-save aiea_manifest.json file.
+3. Walk me through clicking "Use this template" (Private repo), cloning it, and running `python setup_aiea.py --config aiea_manifest.json` (or interactive `python setup_aiea.py`).
+4. Help me verify with `python scripts/core/aiea_cli.py ops doctor` and show how to toggle modules anytime with `modules list|add|remove`.
 ```
 
 ---
@@ -68,28 +68,40 @@ git clone https://github.com/YOUR_USERNAME/your-aiea-os.git
 cd your-aiea-os
 ```
 
-### 2. Run the Interactive Setup Wizard
-Run the setup script to name your assistant, choose your spheres, and generate your local configuration files:
+### 2. Run the Needs Questionnaire & Setup Wizard
+Run the setup script to walk through the needs questionnaire, choose your starting infrastructure preset (`lite`, `standard`, `full`, or `custom`), and generate only the modules you need:
 
 ```bash
 python setup_aiea.py
 ```
 
+Or pass a preset / manifest exported from your chatbot onboarding session:
+
+```bash
+python setup_aiea.py --preset standard
+python setup_aiea.py --config aiea_manifest.json
+```
+
 The wizard creates:
+- `config/aiea_manifest.json` (your chosen modules, preset, and Agent IDE targets)
 - Your personalized `GEMINI.md` (plus optional `~/.gemini/GEMINI.md`)
 - Root `CLAUDE.md` (for Claude Code) and `AGENTS.md` (for Codex, Cursor, Windsurf, and other Agent IDEs)
-- Your domain overlay at `.agents/AGENTS.md`
+- Your dynamic domain overlay at `.agents/AGENTS.md` (wired strictly to the modules you enabled)
 - Your clean PARA folder structure inside `vault/` (`0 - Inbox & Intake`, `1 - Projects`, `2 - Areas`, `3 - Playbooks & SOPs`, `4 - Resources & Vault`)
 - Your customized `config/workspace_paths.py` sphere registry
-- A clean `.env` and `config/credentials.template.json` if you want optional Google Workspace sync
+- A clean `.env` and `config/credentials.template.json` if you enabled Google Workspace sync
 
-### 3. Verify Everything Works
-Run the built-in integrity check and view your CLI commands:
+### 3. Add, Remove, or Verify Modules Anytime
+Run the built-in integrity check, toggle optional modules on or off without breaking existing files, or pin a specific release tag:
 
 ```bash
 python scripts/core/aiea_cli.py ops doctor
-python scripts/core/aiea_cli.py --help
+python scripts/core/aiea_cli.py modules list
+python scripts/core/aiea_cli.py modules add cloud_sync
+python scripts/core/aiea_cli.py modules remove traffic_light_telemetry
 ```
+
+For advanced version pinning (`v1.0.0`, `v1.1.0`, `v2.0.0`) and custom adapters, see [`docs/VERSIONING_AND_CUSTOM_MODULES.md`](docs/VERSIONING_AND_CUSTOM_MODULES.md).
 
 ---
 

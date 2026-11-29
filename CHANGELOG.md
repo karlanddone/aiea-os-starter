@@ -2,6 +2,14 @@
 
 All notable updates to the **AI Executive Assistant (AIEA) OS Starter** template are documented in this file.
 
+## [2.0.0] - 2026-11-29
+
+### Added
+- **Universal Needs Questionnaire** in `setup_aiea.py` and `START_HERE_CHATBOT_PROMPT.md` with three presets (`lite`, `standard`, `full`) plus `custom` module selection and JSON manifest support (`--config aiea_manifest.json`).
+- **Live Modular Infrastructure Toggling** via `scripts/core/module_manager.py` and `aiea_cli.py modules list|add|remove`, keeping `.agents/AGENTS.md` and `.env` dynamically synced with `config/aiea_manifest.json`.
+- **Release Version Pinning & Custom Module Guide** (`docs/VERSIONING_AND_CUSTOM_MODULES.md`) plus tagged GitHub releases (`v1.0.0`, `v1.1.0`, `v2.0.0`).
+- **Gate 6 Manifest Parity Check** inside `integrity_doctor_engine.py`.
+
 ## [1.1.0] - 2026-11-29
 
 ### Added
