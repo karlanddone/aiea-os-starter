@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "synced_at": "2026-11-29T14:05:00-08:00",
+  "source_commit": "2f13f69",
+  "managed_files": [
+    "templates/GEMINI.template.md",
+    "templates/AGENTS.template.md",
+    "templates/credentials.template.json",
+    "templates/.env.example",
+    "scripts/core/aiea_cli.py",
+    "scripts/core/guardrails.py",
+    "scripts/core/integrity_doctor_engine.py",
+    "scripts/core/traffic_light_gate.py",
+    "scripts/core/git_sync_engine.py",
+    "scripts/core/sync_engine.py",
+    "skills/aiea-cli-runbooks/SKILL.md",
+    "skills/executive-cadence-and-ksops/SKILL.md",
+    "skills/bootstrap-new-workspace/SKILL.md",
+    "docs/AIEA_ARCHITECTURE_BLUEPRINT.md"
+  ]
+}

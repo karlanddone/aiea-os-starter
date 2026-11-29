@@ -1,0 +1,38 @@
+# ==============================================================================
+# AI EXECUTIVE ASSISTANT (AIEA) OS STARTER - GITIGNORE
+# ==============================================================================
+
+# Secrets, Credentials & Local Tokens (NEVER COMMIT)
+.env
+.env.*
+config/credentials.json
+config/token*.json
+**/*token*.json
+**/*secret*.json
+**/client_secrets.json
+*.pem
+*.key
+vault/00 - Local Only & Passkeys/
+vault/**/00 - Local Only & Passkeys/
+
+# Local Databases, Indexes & Backups
+*.db
+*.sqlite
+*.sqlite3
+vault/.backups/
+
+# Runtime Logs & Scratch Files
+*.log
+scratch/
+scripts/scratch/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & Editor Metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

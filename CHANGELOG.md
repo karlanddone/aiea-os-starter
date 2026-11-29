@@ -1,0 +1,13 @@
+# Changelog
+
+All notable updates to the **AI Executive Assistant (AIEA) OS Starter** template are documented in this file.
+
+## [1.0.0] - 2026-11-29
+
+### Added
+- Initial public release of the **AI Executive Assistant (AIEA) OS Starter** template repository.
+- Interactive `setup_aiea.py` bootstrap wizard (supports personalized persona naming, custom spheres, PARA vault creation, and `--test-temp-dir` smoke verification).
+- Modernized **2-Level Polish Dial** (Level 1 Casual default, Level 2 Professional & Academic collaboration), **3-Step Outline-to-Keyboard Authorship Loop**, and **Dynamic Epistemic Switch** in `templates/GEMINI.template.md`.
+- **Zero-Rule-Growth Law** & on-demand `skills/` modules (`aiea-cli-runbooks`, `executive-cadence-and-ksops`, `bootstrap-new-workspace`).
+- Portable `scripts/core/` engines: `aiea_cli.py`, `guardrails.py`, `integrity_doctor_engine.py`, `traffic_light_gate.py`, `git_sync_engine.py`, and optional Google Docs `sync_engine.py`.
+- Full architectural blueprint in `docs/AIEA_ARCHITECTURE_BLUEPRINT.md`.
