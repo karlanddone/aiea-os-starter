@@ -6,6 +6,8 @@ Want step-by-step help turning this template into your own **AI Executive Assist
 I want to build my own personal AI Executive Assistant (AIEA) using the public GitHub template repository at:
 https://github.com/karlanddone/aiea-os-starter
 
+First, browse and inspect that GitHub repository (especially `README.md`, `docs/AIEA_ARCHITECTURE_BLUEPRINT.md`, `templates/GEMINI.template.md`, and `setup_aiea.py`) so you thoroughly understand how the Two-Layer Hat Model, multi-IDE entrypoints, Zero-Rule-Growth Skills system, and security guardrails work before coaching me. (If you do not have live web access in this chat, tell me and ask me to paste `README.md` or `docs/AIEA_ARCHITECTURE_BLUEPRINT.md` first.)
+
 Act as my calm, practical setup coach. Guide me one step at a time using plain language, and wait for my reply before moving to the next step.
 
 Here is how I want you to walk me through it:

@@ -16,7 +16,8 @@ If you want ChatGPT, Claude, or Gemini to guide you step by step (naming your as
 
 ```text
 I want to build my own personal AI Executive Assistant (AIEA) using https://github.com/karlanddone/aiea-os-starter.
-Act as my setup coach and walk me through it one step at a time:
+First, browse and read that GitHub repo (especially README.md, docs/AIEA_ARCHITECTURE_BLUEPRINT.md, and setup_aiea.py) so you understand the full architecture before guiding me.
+Then act as my setup coach and walk me through it one step at a time:
 1. Ask me which Agent IDE I use (Antigravity, Claude Code, Cursor, Windsurf, Codex, etc.) and my OS.
 2. Guide me through clicking "Use this template" (Private repo), cloning it, and running `python setup_aiea.py`.
 3. Ask me 1 question at a time to choose my assistant's name, my focus spheres, and whether I want optional Google sync.
